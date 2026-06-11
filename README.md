@@ -1,8 +1,15 @@
-# Ray Tracing in One Weekend (Single-File C++17)
+# Path Tracer (C++17 + CUDA)
 
-A compact, single-file C++17 ray tracer based on the classic weekend ray tracing approach, implemented in `first_image.c++`.
+A physically based Monte Carlo path tracer built from first principles. A single-file C++17 CPU reference implementation (`first_image.c++`) plus a parallel CUDA port (`cuda_raytrace.cu`), with zero external dependencies.
 
-This repo also includes a CUDA GPU renderer in `cuda_raytrace.cu` for faster rendering on NVIDIA GPUs.
+<p align="center">
+  <img src="preview.png" alt="Path traced render: spheres with diffuse, metal, and glass materials over a ground plane" width="640">
+</p>
+<p align="center">
+  <em>Procedurally generated scene rendered by the CPU path tracer (400&times;266, jittered supersampling, gamma corrected).</em>
+</p>
+
+Despite the historical filename, this is a recursive multi-bounce path tracer, not a single-bounce ray caster: rays scatter and accumulate color along the path up to a configurable depth.
 
 It supports:
 - Diffuse (`lambertian`), metal (`metal`), and glass-like (`dielectric`) materials
@@ -115,6 +122,15 @@ If your system uses ImageMagick v6:
 ```bash
 convert image.ppm image.png
 ```
+
+## Gallery
+
+| Preview preset | Fast preset |
+|:--:|:--:|
+| <img src="preview.png" alt="Preview render, 400x266" width="360"> | <img src="fast.png" alt="Fast render, 320x213" width="360"> |
+| `--width 400 --samples 12 --depth 12` | `--width 320 --samples 10 --depth 10` |
+
+Higher sample counts cut Monte Carlo noise at a roughly linear cost. See [Performance Notes](#performance-notes).
 
 ## Scene and Materials Overview
 
